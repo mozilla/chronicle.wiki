@@ -1,8 +1,12 @@
-visits api
+## Chronicle Server API
 
-A `visit` is a representation of a user visit to a website at a particular time. Endpoints that return multiple visits return them as simple lists (arrays) of Visit objects.
+TODO: formally document supported HTTP status codes, format of error and success responses, HTTPS cookie requirements, and which requirements are relaxed when developing locally.
 
-Example:
+### Visits API
+
+A `Visit` is a representation of a user's visit to a website at a particular time. Endpoints that return multiple `Visits` return them as simple lists (arrays) of `Visit` objects.
+
+Example `Visit`:
 ```js 
 {
   id: '6134da4b-cc3e-4c62-802b-7da40c5fae44',
@@ -12,7 +16,10 @@ Example:
 }
 ```
 
-### Fields:
+#### Visits don't explicitly contain FxA IDs
+Note that the `Visit` object returned to a given user never contains that user's Firefox Accounts ID. The client currently consuming this API only makes requests on behalf of a single user per session, and only accesses visits belonging to that user, so the user's Firefox Account ID is never explicitly passed as a property of the `Visit`; it's a property of the session. This may change in the future.
+
+### Visit Properties:
 - `id`: a visit identifier.
   - format: UUIDv4, formatted as a string.
   - example: `6134da4b-cc3e-4c62-802b-7da40c5fae44`
@@ -28,23 +35,21 @@ Example:
   - This is the format returned by `Date.toJSON()` in modern browsers.
   - See notes section below for a discussion of our choice of timestamp format.
 
-## API methods:
+### API Methods
 
 Note: Partial updates via `PATCH` are not currently supported, but we can add support later to optimize network traffic.
 
-Visit
-
-1. Create a new visit: `POST /v1/visits`
+#### Visit
+- Create a new visit: `POST /v1/visits`
   - required fields: `url`, `title`, `visitedAt`
-  - optional fields: `id`
-2. Read a visit: `GET /v1/visits/:visitId`
-3. Update a visit: `PUT /v1/visits/:visitId`
+  - optional fields: `id` (see also [#78](https://github.com/mozilla/chronicle/issues/78))
+- Read a visit: `GET /v1/visits/:visitId`
+- Update a visit: `PUT /v1/visits/:visitId`
   - required fields: `url`, `title`, `visitedAt`
-4. Delete a visit: `DELETE /v1/visits/:visitId`
+- Delete a visit: `DELETE /v1/visits/:visitId`
 
-Visits
-
-1. Retrieve the 25 newest visits: `GET /v1/visits`
-2. Retrieve `count` visits older than `visitId`: `GET /v1/visits?count=:count&visitId=:visitId`
+#### Visits
+- Retrieve the 25 newest visits: `GET /v1/visits`
+- Retrieve `count` visits older than `visitId`: `GET /v1/visits?count=:count&visitId=:visitId`
   - `count` is optional, defaults to 25, max is 100
   - currently we only sort from newest to oldest, so there's not (yet) a way to insert newer visits at the top of a view. we can easily add this when we need it.
