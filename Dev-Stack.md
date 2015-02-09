@@ -1,3 +1,5 @@
+![](http://cl.ly/image/2X460W0R0g2T/download/Image%202015-02-09%20at%2011.50.53%20AM.png)
+
 ## chronicle-elb
 
 ### Instances
