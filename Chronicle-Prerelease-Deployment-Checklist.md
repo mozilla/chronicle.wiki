@@ -21,11 +21,11 @@ Before we hand a build off to ops, we should perform the following checks (at a 
 5. Run the functional tests using Selenium Server. For more information, see https://github.com/mozilla/chronicle#tests.
 
 ### Optional:
-1. Run [**scss-lint**](https://github.com/causes/scss-lint) against the Sass files to check for any potential issues; `$ scss-lint app/styles/`. Current 
-2. Run [**grunt-contrib-csslint**](https://www.npmjs.com/package/grunt-contrib-csslint) against the generated CSS files to check for any potential issues in the output CSS.
+1. Run [**scss-lint**](https://github.com/causes/scss-lint) against the Sass files to check for any potential issues; `$ scss-lint app/styles/`. The Sass "rules" are currently located in [/app/styles/.scss-lint.yml](https://github.com/mozilla/chronicle/blob/master/app/styles/.scss-lint.yml).
+2. Run [**grunt-contrib-csslint**](https://www.npmjs.com/package/grunt-contrib-csslint) against the generated CSS files to check for any potential issues in the generated CSS.
 3. Run [**grunt-htmllint**](https://www.npmjs.com/package/grunt-htmllint) against the HTML templates to check for any potential HTML issues.
 
-**Note:** Currently there are no `grunt csslint` or `grunt htmllint` tasks checked into GitHub, you may need to create these tasks locally.
+**Note:** Currently there are no `grunt csslint` or `grunt htmllint` tasks checked into GitHub, you may need to create these tasks locally. See https://gist.github.com/pdehaan/4584edcfacc7632e60e9 Gist for boilerplate.
 
 ## Deploying a Release to GitHub
 
